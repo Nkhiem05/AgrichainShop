@@ -1,0 +1,30 @@
+{
+  "C:\\xampp\\htdocs\\Agrichain\\blockchain\\contracts\\NhatKy.sol": {
+    "jobHash": "solc-0_8_24-e48e95c4478a38da0d2fd335305b169fd46cfd89",
+    "isolated": false,
+    "compilerType": "solc",
+    "artifactPaths": [
+      "C:\\xampp\\htdocs\\Agrichain\\blockchain\\artifacts\\contracts\\NhatKy.sol\\NhatKy.json"
+    ],
+    "buildInfoPath": "C:\\xampp\\htdocs\\Agrichain\\blockchain\\artifacts\\build-info\\solc-0_8_24-e48e95c4478a38da0d2fd335305b169fd46cfd89.json",
+    "buildInfoOutputPath": "C:\\xampp\\htdocs\\Agrichain\\blockchain\\artifacts\\build-info\\solc-0_8_24-e48e95c4478a38da0d2fd335305b169fd46cfd89.output.json",
+    "typeFilePath": "C:\\xampp\\htdocs\\Agrichain\\blockchain\\artifacts\\contracts\\NhatKy.sol\\artifacts.d.ts",
+    "wasm": false,
+    "artifactsDirectory": "C:\\xampp\\htdocs\\Agrichain\\blockchain\\artifacts",
+    "emitsTypeDeclarations": true
+  },
+  "C:\\xampp\\htdocs\\Agrichain\\blockchain\\contracts\\Agrichain.sol": {
+    "jobHash": "solc-0_8_24-9bbd23cf42a123f3662f1c6454ec9d1f513f8a24",
+    "isolated": false,
+    "compilerType": "solc",
+    "artifactPaths": [
+      "C:\\xampp\\htdocs\\Agrichain\\blockchain\\artifacts\\contracts\\Agrichain.sol\\AgriChain.json"
+    ],
+    "buildInfoPath": "C:\\xampp\\htdocs\\Agrichain\\blockchain\\artifacts\\build-info\\solc-0_8_24-9bbd23cf42a123f3662f1c6454ec9d1f513f8a24.json",
+    "buildInfoOutputPath": "C:\\xampp\\htdocs\\Agrichain\\blockchain\\artifacts\\build-info\\solc-0_8_24-9bbd23cf42a123f3662f1c6454ec9d1f513f8a24.output.json",
+    "typeFilePath": "C:\\xampp\\htdocs\\Agrichain\\blockchain\\artifacts\\contracts\\Agrichain.sol\\artifacts.d.ts",
+    "wasm": false,
+    "artifactsDirectory": "C:\\xampp\\htdocs\\Agrichain\\blockchain\\artifacts",
+    "emitsTypeDeclarations": true
+  }
+}
