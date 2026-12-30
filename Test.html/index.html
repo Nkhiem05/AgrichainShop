@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AGRICHAIN - Nông sản sạch</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        color: #222;
+        background: #fff;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      /* HEADER */
+      .header {
+        height: 64px;
+        background: #238b4d;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        padding: 0 2.5%;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+
+      .logo {
+        font-size: 25px;
+        font-weight: bold;
+        white-space: nowrap;
+        min-width: 180px;
+      }
+
+      .logo i {
+        font-style: normal;
+        border: 2px dotted white;
+        border-radius: 50%;
+        padding: 4px 7px;
+        margin-right: 9px;
+      }
+
+      /* SEARCH */
+      .search {
+        height: 42px;
+        max-width: 600px;
+        flex: 1;
+        margin-left: 35px;
+        margin-right: 8px;
+        background: white;
+        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        color: #777;
+      }
+
+      .search span {
+        padding: 0 15px;
+        font-size: 22px;
+      }
+
+      .search input {
+        border: 0;
+        outline: 0;
+        flex: 1;
+        min-width: 0;
+        font-size: 15px;
+      }
+
+      .search button {
+        border: 0;
+        background: #176b3b;
+        color: #fff;
+        border-radius: 18px;
+        padding: 7px 18px;
+        margin: 3px;
+        font-size: 13px;
+      }
+
+      .avatar {
+        height: 34px;
+        width: 34px;
+        border-radius: 50%;
+        background: #ddd;
+        flex-shrink: 0;
+      }
+
+      /* NAVIGATION */
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin-left: auto;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+
+      .nav > a,
+      .nav .dropdown > a {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 0;
+      }
+
+      /* HIỆU ỨNG GẠCH CHÂN HEADER */
+      .nav > a::after,
+      .nav .dropdown > a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 2px;
+        width: 0;
+        height: 2px;
+        background: #fff;
+        transition: width 0.25s ease;
+      }
+
+      .nav > a:hover::after,
+      .nav .dropdown:hover > a::after,
+      .nav .dropdown:focus-within > a::after {
+        width: 100%;
+      }
+
+      /* DROPDOWN */
+      .dropdown {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .dropdown-arrow {
+        font-size: 11px;
+        transition: transform 0.2s;
+      }
+
+      .dropdown:hover .dropdown-arrow,
+      .dropdown:focus-within .dropdown-arrow {
+        transform: rotate(180deg);
+      }
+
+      .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: -15px;
+        min-width: 205px;
+        padding: 7px 0;
+        background: #fff;
+        color: #333;
+        border: 1px solid #e5e5e5;
+        border-radius: 5px;
+        box-shadow: 0 5px 15px #00000018;
+        z-index: 20;
+      }
+
+      .dropdown:hover .dropdown-menu,
+      .dropdown:focus-within .dropdown-menu {
+        display: block;
+      }
+
+      .dropdown-menu a {
+        display: block;
+        padding: 11px 16px;
+        font-size: 14px;
+        color: #333;
+        transition: background 0.15s;
+      }
+
+      .dropdown-menu a:hover {
+        background: #edf5e6;
+        color: #238b4d;
+      }
+
+      .cart {
+        font-size: 23px;
+        position: relative;
+      }
+
+      .count {
+        position: absolute;
+        right: -10px;
+        top: -7px;
+        background: #e33;
+        border-radius: 10px;
+        padding: 2px 5px;
+        font-size: 10px;
+      }
+
+      /* BANNER */
+      .hero {
+        height: 300px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(90deg, #dce9c5, #f7f4df, #dce9c5);
+      }
+
+      .hero:before,
+      .hero:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 30%;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .hero:before {
+        left: 0;
+        background-image: url("https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=85");
+        clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+      }
+
+      .hero:after {
+        right: 0;
+        background-image: url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85");
+        clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+      }
+
+      .hero-content {
+        z-index: 1;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+        line-height: 1.15;
+        color: #254c2d;
+      }
+
+      .hero p {
+        font-size: 15px;
+        margin: 12px 0 18px;
+      }
+
+      .pill {
+        display: inline-block;
+        background: #688d43;
+        color: white;
+        border-radius: 20px;
+        padding: 10px 17px;
+        font-size: 13px;
+        font-weight: bold;
+        margin: 0 4px;
+      }
+
+      .dots {
+        margin-top: 15px;
+        color: #e6df30;
+        letter-spacing: 5px;
+      }
+
+      /* THANH DANH MỤC */
+      .category-strip {
+        width: 100%;
+        background: #fff;
+        padding: 18px 4% 0;
+        border-bottom: 1px solid #f1f1f1;
+      }
+
+      .category-container {
+        max-width: 1500px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        align-items: center;
+        gap: 12px;
+      }
+
+      .category-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-width: 0;
+        padding: 8px 5px;
+        border-radius: 8px;
+        transition: background 0.25s ease;
+      }
+
+      .category-item:hover {
+        background: #f3f9f4;
+      }
+
+      .category-icon {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        border-radius: 50%;
+        background: #f3f8f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 29px;
+        transition:
+          transform 0.25s ease,
+          background 0.25s ease;
+      }
+
+      .category-item:hover .category-icon {
+        background: #e4f2e8;
+        transform: translateY(-3px);
+      }
+
+      .category-name {
+        font-size: 14px;
+        line-height: 1.4;
+        font-weight: bold;
+        color: #222;
+        transition: color 0.2s;
+      }
+
+      .category-item:hover .category-name {
+        color: #238b4d;
+      }
+
+      .all-category-icon {
+        color: #238b4d;
+        font-size: 27px;
+        font-weight: bold;
+      }
+
+      /* MAIN */
+      main {
+        max-width: 1500px;
+        width: 100%;
+        margin: auto;
+        padding: 0 50px;
+      }
+
+      /* ƯU ĐÃI */
+      .deals {
+        min-height: 400px;
+        margin: 18px 0 28px;
+        padding: 14px;
+        background: #edf5e6;
+        display: grid;
+        grid-template-columns: 19% repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        position: relative;
+        align-items: stretch;
+        border-radius: 4px;
+      }
+
+      .deal-label {
+        display: grid;
+        place-items: center;
+        background: linear-gradient(140deg, #91b978, #e6edce);
+        color: #fff;
+        font-weight: bold;
+        font-size: 20px;
+        text-shadow: 0 1px 3px #555;
+        text-align: center;
+        border-radius: 3px;
+      }
+
+      .deal-label span {
+        background: #984d0c;
+        padding: 17px 20px;
+        line-height: 1.3;
+      }
+
+      /* ARROW */
+      .arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border: none;
+        border-radius: 50%;
+        background: #fff;
+        color: #777;
+        font-size: 25px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 3;
+        box-shadow: 0 2px 6px #00000020;
+        transition: 0.2s;
+      }
+
+      .arrow:hover {
+        background: #258b4d;
+        color: #fff;
+      }
+
+      .arrow.left {
+        left: calc(19% - 12px);
+      }
+
+      .arrow.right {
+        right: 4px;
+      }
+
+      /* PRODUCT CARD */
+      .card {
+        border: 1px solid #e5e5e5;
+        border-radius: 13px;
+        overflow: hidden;
+        background: #fff;
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 2px 7px #00000012;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 14px #00000018;
+      }
+
+      .card img {
+        display: block;
+        width: 100%;
+        height: 235px;
+        object-fit: cover;
+        background: #eee;
+        flex-shrink: 0;
+      }
+
+      .info {
+        padding: 13px 15px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+
+      .name {
+        font-size: 15px;
+        line-height: 1.4;
+        min-height: 42px;
+        color: #252525;
+      }
+
+      .prices {
+        font-size: 18px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .price {
+        color: #c22;
+        font-weight: bold;
+        font-size: 18px;
+      }
+
+      .old {
+        color: #999;
+        text-decoration: line-through;
+        font-size: 14px;
+      }
+
+      .buyrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #58866b;
+        font-size: 19px;
+        margin-top: auto;
+      }
+
+      .buy {
+        border: none;
+        border-radius: 3px;
+        background: #258b4d;
+        color: #fff;
+        padding: 9px 25px;
+        font-size: 14px;
+        transition: 0.2s;
+      }
+
+      .buy:hover {
+        background: #176b3b;
+      }
+
+      /* PRODUCT SECTIONS */
+      .section {
+        margin: 28px 0 32px;
+      }
+
+      .section h2 {
+        font-size: 21px;
+        margin-bottom: 16px;
+        font-weight: bold;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 15px;
+        width: 100%;
+        align-items: stretch;
+      }
+
+      .grid > .card {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .grid .card img {
+        height: 205px;
+      }
+
+      /* FOOTER */
+      footer {
+        margin-top: 30px;
+        background: #075c3b;
+        color: #e2eee6;
+        padding: 35px 3% 0;
+      }
+
+      .footgrid {
+        max-width: 1600px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1.5fr 1fr;
+        gap: 35px;
+        padding-bottom: 30px;
+      }
+
+      footer h3 {
+        font-size: 15px;
+        color: #fff;
+        margin: 3px 0 15px;
+      }
+
+      footer p,
+      footer li {
+        font-size: 12px;
+        line-height: 1.9;
+        color: #d4e5d9;
+      }
+
+      footer ul {
+        list-style: none;
+      }
+
+      .promise {
+        border-left: 1px solid #ffffff30;
+        padding-left: 25px;
+      }
+
+      .qr {
+        width: 95px;
+        height: 95px;
+        background: white;
+        color: #111;
+        display: grid;
+        place-items: center;
+        font-size: 38px;
+        margin-bottom: 8px;
+      }
+
+      .copy {
+        border-top: 1px solid #ffffff2b;
+        text-align: center;
+        padding: 15px 0;
+        font-size: 11px;
+      }
+
+      /* TOAST */
+      .toast {
+        display: none;
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        background: #176b3b;
+        color: #fff;
+        padding: 15px 22px;
+        border-radius: 6px;
+        font-size: 15px;
+        z-index: 10;
+      }
+
+      /* RESPONSIVE TABLET */
+      @media (max-width: 1100px) {
+        .header {
+          padding: 0 18px;
+        }
+
+        .logo {
+          min-width: auto;
+          font-size: 20px;
+        }
+
+        .search {
+          margin-left: 22px;
+        }
+
+        .nav {
+          gap: 13px;
+          font-size: 12px;
+        }
+
+        main {
+          padding: 0 35px;
+        }
+
+        .category-strip {
+          padding: 18px 20px 0;
+        }
+
+        .category-container {
+          gap: 5px;
+        }
+
+        .category-item {
+          gap: 7px;
+        }
+
+        .category-icon {
+          width: 48px;
+          height: 48px;
+          min-width: 48px;
+          font-size: 24px;
+        }
+
+        .category-name {
+          font-size: 12px;
+        }
+
+        .deals {
+          min-height: 360px;
+          grid-template-columns: 18% repeat(4, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .deals .card img {
+          height: 190px;
+        }
+
+        .info {
+          padding: 10px;
+        }
+
+        .name {
+          font-size: 13px;
+        }
+
+        .buy {
+          padding: 7px 15px;
+        }
+
+        .grid {
+          gap: 10px;
+        }
+
+        .footgrid {
+          gap: 20px;
+        }
+      }
+
+      /* RESPONSIVE MOBILE */
+      @media (max-width: 760px) {
+        .header {
+          height: 58px;
+          padding: 0 12px;
+          gap: 8px;
+        }
+
+        .logo {
+          font-size: 16px;
+        }
+
+        .search {
+          height: 34px;
+          margin-left: 10px;
+        }
+
+        .avatar {
+          display: none;
+        }
+
+        .nav {
+          gap: 10px;
+          font-size: 10px;
+        }
+
+        .nav a:nth-child(3),
+        .nav a:nth-child(4) {
+          display: none;
+        }
+
+        .dropdown-menu {
+          left: auto;
+          right: 0;
+        }
+
+        .hero {
+          height: 190px;
+        }
+
+        .hero h1 {
+          font-size: 27px;
+        }
+
+        .hero p {
+          font-size: 11px;
+        }
+
+        /* DANH MỤC TRÊN ĐIỆN THOẠI */
+        .category-strip {
+          padding: 14px 10px 0;
+          overflow: hidden;
+        }
+
+        .category-container {
+          display: flex;
+          overflow-x: auto;
+          gap: 10px;
+          padding-bottom: 5px;
+          scrollbar-width: thin;
+          scrollbar-color: #c9dfce transparent;
+        }
+
+        .category-item {
+          min-width: 155px;
+          flex-shrink: 0;
+          justify-content: flex-start;
+          padding: 7px;
+        }
+
+        .category-icon {
+          width: 45px;
+          height: 45px;
+          min-width: 45px;
+          font-size: 23px;
+        }
+
+        .category-name {
+          font-size: 12px;
+        }
+
+        main {
+          padding: 0 15px;
+        }
+
+        .deals {
+          min-height: 300px;
+          height: auto;
+          margin: 18px 0 28px;
+          display: flex;
+          overflow-x: auto;
+          gap: 12px;
+          padding: 10px;
+        }
+
+        .deal-label {
+          display: none;
+        }
+
+        .deals .card {
+          min-width: 190px;
+          width: 190px;
+        }
+
+        .deals .card img {
+          height: 150px;
+        }
+
+        .arrow.left {
+          left: 4px;
+        }
+
+        .arrow.right {
+          right: 4px;
+        }
+
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+
+        .grid .card img {
+          height: 160px;
+        }
+
+        .name {
+          font-size: 13px;
+        }
+
+        .buy {
+          padding: 7px 18px;
+        }
+
+        .footgrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 20px;
+        }
+
+        footer h3 {
+          font-size: 13px;
+        }
+
+        footer p,
+        footer li {
+          font-size: 11px;
+        }
+
+        .promise {
+          border: 0;
+          padding: 0;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .logo i {
+          display: none;
+        }
+
+        .search button {
+          display: none;
+        }
+
+        .nav a:first-child {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 23px;
+        }
+
+        .footgrid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <a class="logo" href="#"> <i>✳</i>AGRICHAIN </a>
+
+      <form
+        class="search"
+        onsubmit="
+          event.preventDefault();
+          searchProducts();
+        "
+      >
+        <span>⌕</span>
+        <input id="q" placeholder="Tìm kiếm nông sản ..." />
+        <button type="submit">Tìm kiếm</button>
+      </form>
+
+      <span class="avatar"></span>
+
+      <nav class="nav">
+        <div class="dropdown">
+          <a href="#products">
+            Sản phẩm
+            <span class="dropdown-arrow">▼</span>
+          </a>
+
+          <div class="dropdown-menu">
+            <a href="#vegetables">Rau củ</a>
+            <a href="#fruits">Trái cây</a>
+            <a href="#special">Đặc sản vùng miền</a>
+            <a href="#organic">Nông sản hữu cơ</a>
+            <a href="#rice">Gạo &amp; ngũ cốc</a>
+            <a href="#ocop">Sản phẩm OCOP</a>
+          </div>
+        </div>
+
+        <a href="#trace">Truy xuất</a>
+        <a href="#news">Tin tức</a>
+        <a href="#contact">Liên hệ</a>
+
+        <a class="cart" href="#cart">
+          🛒
+          <b class="count" id="count">0</b>
+        </a>
+      </nav>
+    </header>
+
+    <!-- BANNER -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>
+          NÔNG SẢN SẠCH<br />
+          &amp; TƯƠI NGON
+        </h1>
+
+        <p>Từ Nông Trại Đến Bàn Ăn · 100% Tự Nhiên &amp; An Toàn</p>
+
+        <span class="pill">TƯƠI MỚI MỖI NGÀY</span>
+        <span class="pill">MUA NGAY ❯</span>
+
+        <div class="dots">● ● ●</div>
+      </div>
+    </section>
+
+    <!-- THANH DANH MỤC -->
+    <section class="category-strip">
+      <div class="category-container">
+        <a href="#rice" class="category-item">
+          <div class="category-icon">🌾</div>
+          <span class="category-name"> Gạo, các sản phẩm từ gạo </span>
+        </a>
+
+        <a href="#coffee" class="category-item">
+          <div class="category-icon">🌱</div>
+          <span class="category-name"> Cà phê, trà, cacao </span>
+        </a>
+
+        <a href="#vegetables" class="category-item">
+          <div class="category-icon">🍉</div>
+          <span class="category-name"> Hàng nông sản tươi </span>
+        </a>
+
+        <a href="#seafood" class="category-item">
+          <div class="category-icon">🐟</div>
+          <span class="category-name"> Thủy hải sản </span>
+        </a>
+
+        <a href="#special" class="category-item">
+          <div class="category-icon">🎁</div>
+          <span class="category-name"> Đặc sản vùng miền </span>
+        </a>
+
+        <a href="#products" class="category-item">
+          <div class="category-icon all-category-icon">☰</div>
+          <span class="category-name"> Tất cả danh mục </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- MAIN -->
+    <main id="products">
+      <!-- ƯU ĐÃI -->
+      <section class="deals">
+        <div class="deal-label">
+          <span>
+            ƯU ĐÃI<br />
+            CỦA THÁNG
+          </span>
+        </div>
+
+        <button
+          class="arrow left"
+          onclick="scrollDeals(-1)"
+          aria-label="Cuộn sang trái"
+        >
+          ‹
+        </button>
+
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=85"
+            alt="Dừa tươi"
+          />
+
+          <div class="info">
+            <div class="name">Dừa Dâu Cà Mau đạt chứng nhận OCOP</div>
+
+            <div class="prices">
+              <b class="price">50.000đ</b>
+              <del class="old">60.000đ</del>
+            </div>
+
+            <div class="buyrow">
+              <button class="buy" onclick="addCart()">Mua ngay</button>
+              🛒
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=85"
+            alt="Dừa tươi"
+          />
+
+          <div class="info">
+            <div class="name">Dừa Dâu Cà Mau đạt chứng nhận OCOP</div>
+
+            <div class="prices">
+              <b class="price">50.000đ</b>
+              <del class="old">60.000đ</del>
+            </div>
+
+            <div class="buyrow">
+              <button class="buy" onclick="addCart()">Mua ngay</button>
+              🛒
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=85"
+            alt="Cam sành"
+          />
+
+          <div class="info">
+            <div class="name">Cam sành loại 2</div>
+
+            <div class="prices">
+              <b class="price">50.000đ</b>
+              <del class="old">60.000đ</del>
+            </div>
+
+            <div class="buyrow">
+              <button class="buy" onclick="addCart()">Mua ngay</button>
+              🛒
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?auto=format&fit=crop&w=600&q=85"
+            alt="Đu đủ"
+          />
+
+          <div class="info">
+            <div class="name">Đu đủ chín tự nhiên</div>
+
+            <div class="prices">
+              <b class="price">50.000đ</b>
+              <del class="old">60.000đ</del>
+            </div>
+
+            <div class="buyrow">
+              <button class="buy" onclick="addCart()">Mua ngay</button>
+              🛒
+            </div>
+          </div>
+        </article>
+
+        <button
+          class="arrow right"
+          onclick="scrollDeals(1)"
+          aria-label="Cuộn sang phải"
+        >
+          ›
+        </button>
+      </section>
+
+      <!-- SẢN PHẨM NỔI BẬT -->
+      <section class="section" id="vegetables">
+        <h2>Sản phẩm nổi bật</h2>
+        <div class="grid" id="featured"></div>
+      </section>
+
+      <!-- ĐẶC SẢN -->
+      <section class="section" id="special">
+        <h2>Đặc sản</h2>
+        <div class="grid" id="special-products"></div>
+      </section>
+
+      <!-- TRÁI CÂY -->
+      <section class="section" id="fruits">
+        <h2>Trái cây tươi</h2>
+        <div class="grid" id="fruit-products"></div>
+      </section>
+
+      <!-- HỮU CƠ -->
+      <section class="section" id="organic">
+        <h2>Nông sản hữu cơ</h2>
+        <div class="grid" id="organic-products"></div>
+      </section>
+
+      <!-- GẠO -->
+      <section class="section" id="rice">
+        <h2>Gạo &amp; ngũ cốc</h2>
+        <div class="grid" id="rice-products"></div>
+      </section>
+
+      <!-- OCOP -->
+      <section class="section" id="ocop">
+        <h2>Sản phẩm OCOP</h2>
+        <div class="grid" id="ocop-products"></div>
+      </section>
+
+      <!-- CÀ PHÊ -->
+      <section class="section" id="coffee">
+        <h2>Cà phê, trà &amp; cacao</h2>
+        <div class="grid" id="coffee-products"></div>
+      </section>
+
+      <!-- THỦY HẢI SẢN -->
+      <section class="section" id="seafood">
+        <h2>Thủy hải sản</h2>
+        <div class="grid" id="seafood-products"></div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+      <div class="footgrid">
+        <div>
+          <h3 style="font-size: 22px">✳ AGRICHAIN</h3>
+          <p>Công ty Cổ phần Agrichain Việt Nam</p>
+
+          <p>
+            Địa chỉ: 217B, Nguyễn Văn Cừ, P. An Khánh, Q. Ninh Kiều, TP. Cần Thơ
+          </p>
+
+          <p>Điện thoại: 0123 123 456</p>
+          <p>Email: info@agrichain.vn</p>
+          <p>◉　f　◎　▶</p>
+        </div>
+
+        <div>
+          <h3>HỖ TRỢ KHÁCH HÀNG</h3>
+
+          <ul>
+            <li>› Quy trình mua hàng</li>
+            <li>› Điều khoản sử dụng</li>
+            <li>› Chính sách đổi trả</li>
+            <li>› Hướng dẫn truy xuất</li>
+            <li>› Câu hỏi thường gặp (FAQs)</li>
+          </ul>
+        </div>
+
+        <div class="promise">
+          <h3>CAM KẾT CỦA CHÚNG TÔI</h3>
+
+          <p>
+            Sự hài lòng của khách hàng là ưu tiên hàng đầu. Agrichain cam kết
+            mang đến nông sản an toàn, chất lượng vượt trội và tốt cho sức khỏe
+            cộng đồng.
+          </p>
+
+          <p>
+            ✓ 100% Tự nhiên<br />
+            ✓ Truy xuất nguồn gốc<br />
+            ✓ Đạt chuẩn VietGAP
+          </p>
+        </div>
+
+        <div>
+          <h3>TRUY XUẤT &amp; KẾT NỐI</h3>
+          <div class="qr">▦</div>
+          <p>Quét mã để truy xuất</p>
+          <p>VISA　●　MoMo</p>
+        </div>
+      </div>
+
+      <div class="copy">
+        © 2026 Agrichain Việt Nam. Bản quyền thuộc về Agrichain VN. | Phát triển
+        bởi Hệ thống Truy xuất Nguồn gốc Agrichain
+      </div>
+    </footer>
+
+    <div class="toast" id="toast">Đã thêm sản phẩm vào giỏ hàng!</div>
+
+    <script>
+      /* DỮ LIỆU SẢN PHẨM */
+      const products = [
+        [
+          "Dừa Dâu Cà Mau đạt chứng nhận OCOP",
+          "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=85",
+        ],
+        [
+          "Cam sành loại 2",
+          "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=85",
+        ],
+        [
+          "Sầu Riêng Musangking",
+          "https://images.unsplash.com/photo-1526318472351-c75fcf070305?auto=format&fit=crop&w=600&q=85",
+        ],
+        [
+          "Rau xanh hữu cơ",
+          "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=85",
+        ],
+        [
+          "Nông sản tươi sạch",
+          "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=85",
+        ],
+      ];
+
+      /* TẠO CARD SẢN PHẨM */
+      function card(product) {
+        return `
+        <article class="card">
+          <img src="${product[1]}" alt="${product[0]}">
+
+          <div class="info">
+            <div class="name">
+              ${product[0]}
+            </div>
+
+            <div class="prices">
+              <b class="price">50.000đ</b>
+              <del class="old">60.000đ</del>
+            </div>
+
+            <div class="buyrow">
+              <button class="buy" onclick="addCart()">
+                Mua ngay
+              </button>
+              🛒
+            </div>
+          </div>
+        </article>
+      `;
+      }
+
+      /* HIỂN THỊ SẢN PHẨM */
+      document.getElementById("featured").innerHTML = products
+        .map(card)
+        .join("");
+
+      document.getElementById("special-products").innerHTML = products
+        .map(card)
+        .join("");
+
+      document.getElementById("fruit-products").innerHTML = products
+        .map(card)
+        .join("");
+
+      document.getElementById("organic-products").innerHTML = products
+        .map(card)
+        .join("");
+
+      document.getElementById("rice-products").innerHTML = products
+        .map(card)
+        .join("");
+
+      document.getElementById("ocop-products").innerHTML = products
+        .map(card)
+        .join("");
+
+      document.getElementById("coffee-products").innerHTML = products
+        .map(card)
+        .join("");
+
+      document.getElementById("seafood-products").innerHTML = products
+        .map(card)
+        .join("");
+
+      /* GIỎ HÀNG */
+      let cart = 0;
+      let timer;
+
+      function addCart() {
+        cart++;
+
+        document.getElementById("count").textContent = cart;
+
+        const toast = document.getElementById("toast");
+
+        toast.style.display = "block";
+
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+          toast.style.display = "none";
+        }, 1600);
+      }
+
+      /* TÌM KIẾM */
+      function searchProducts() {
+        const keyword = document.getElementById("q").value.toLowerCase().trim();
+
+        document.querySelectorAll(".card").forEach((item) => {
+          const content = item.innerText.toLowerCase();
+
+          item.style.display =
+            !keyword || content.includes(keyword) ? "flex" : "none";
+        });
+      }
+
+      /* CUỘN ƯU ĐÃI */
+      function scrollDeals(direction) {
+        const deals = document.querySelector(".deals");
+        const firstCard = deals.querySelector(".card");
+
+        const amount = firstCard ? firstCard.offsetWidth + 14 : 250;
+
+        deals.scrollBy({
+          left: direction * amount,
+          behavior: "smooth",
+        });
+      }
+    </script>
+  </body>
+</html>

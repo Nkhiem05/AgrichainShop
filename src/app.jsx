@@ -40,6 +40,16 @@ import ChiTietLoPage from "./view/page/lohang/chitietlo";
 import User from "../src/view/page/user/user";
 import Chitietuser from "../src/view/page/user/chitietuser";
 
+// ========================= Shop ======================
+// Trang chủ
+import Shop from "../src/Shop/page/index";
+
+// giỏ hàng
+import Giohang from "../src/Shop/page/giohang";
+
+//tin tức
+import Tintuc from "../src/Shop/page/Tintuc";
+
 const AppRoutes = () => {
   return (
     <Routes>
@@ -78,7 +88,10 @@ const AppRoutes = () => {
       {/*Nhà phân phối*/}
       <Route path="/nha-phan-phoi" element={<Nhaphanphoi />} />
       <Route path="/chi-tiet-phan-phoi" element={<Chitietphanphoi />} />
-      <Route path="/chi-tiet-phan-phoi/:maPhieu" element={<Chitietphanphoi />} />
+      <Route
+        path="/chi-tiet-phan-phoi/:maPhieu"
+        element={<Chitietphanphoi />}
+      />
 
       {/* Đại lý */}
       <Route path="/dai-ly" element={<DaiLyPage />} />
@@ -88,6 +101,16 @@ const AppRoutes = () => {
 
       {/*Profile*/}
       <Route path="/trang-ca-nhan" element={<Trangcanhan />} />
+
+      {/* ===================== Shop ============================ */}
+      {/* Trang chủ */}
+      <Route path="/Shop" element={<Shop />} />
+
+      {/* Trang chủ */}
+      <Route path="/Tin-tuc" element={<Tintuc />} />
+
+      {/* Trang giỏ hàng*/}
+      <Route path="/Gio-hang" element={<Giohang />} />
 
       {/* Điều hướng mặc định khi sai link */}
       <Route path="*" element={<Navigate to="/dang-nhap" replace />} />
